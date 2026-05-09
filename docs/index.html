@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TradingAgents 虚拟盘驾驶舱</title>
+  <style>
+    :root {
+      --bg: #10120e;
+      --panel: rgba(31, 34, 28, .78);
+      --panel-2: rgba(255,255,255,.045);
+      --line: rgba(242,239,226,.13);
+      --ink: #f2efe2;
+      --muted: #9aa08f;
+      --gold: #d6ff52;
+      --cyan: #5ce1e6;
+      --green: #8cff9b;
+      --orange: #ffb86b;
+      --red: #ff6b6b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Microsoft YaHei UI", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(214,255,82,.18), transparent 28rem),
+        radial-gradient(circle at 82% 20%, rgba(92,225,230,.14), transparent 30rem),
+        var(--bg);
+      color: var(--ink);
+    }
+    main { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 54px 0; }
+    .hero {
+      border: 1px solid var(--line);
+      border-radius: 34px;
+      background: linear-gradient(135deg, rgba(32,34,29,.9), rgba(17,18,15,.56));
+      padding: clamp(28px, 5vw, 58px);
+      box-shadow: 0 30px 100px rgba(0,0,0,.38);
+      overflow: hidden;
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -140px;
+      top: -220px;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(214,255,82,.16), transparent 65%);
+      pointer-events: none;
+    }
+    .kicker { color: var(--gold); letter-spacing: .18em; font-size: 12px; font-weight: 900; text-transform: uppercase; }
+    h1 { margin: 16px 0 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(48px, 9vw, 106px); line-height: .86; letter-spacing: -.08em; }
+    .lead { max-width: 760px; color: #d8d3bd; line-height: 1.8; font-size: 17px; margin: 24px 0 0; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      border-radius: 999px;
+      padding: 0 18px;
+      text-decoration: none;
+      font-weight: 900;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      background: rgba(255,255,255,.045);
+    }
+    .btn.primary { background: var(--gold); color: #11120f; border-color: var(--gold); }
+    .grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 22px; margin-top: 24px; align-items: start; }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: var(--panel);
+      padding: 24px;
+    }
+    h2 { margin: 0 0 14px; font-family: Georgia, "Times New Roman", serif; font-size: 28px; letter-spacing: -.04em; }
+    p { color: #d8d3bd; line-height: 1.75; margin: 0 0 12px; }
+    code { color: var(--gold); background: rgba(214,255,82,.08); padding: 3px 7px; border-radius: 8px; }
+    pre { white-space: pre-wrap; border: 1px solid rgba(242,239,226,.1); background: rgba(0,0,0,.24); border-radius: 18px; padding: 16px; color: #f5f0d2; overflow: auto; }
+    .metric-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+    .metric { border: 1px solid rgba(242,239,226,.1); border-radius: 18px; padding: 14px; background: var(--panel-2); }
+    .metric span { color: var(--muted); font-size: 12px; display: block; margin-bottom: 8px; }
+    .metric strong { font-size: 22px; display: block; }
+    .good { color: var(--green); }
+    .warn { color: var(--orange); }
+    .note { border-left: 4px solid var(--gold); background: rgba(214,255,82,.08); border-radius: 18px; padding: 16px; color: #f5f0d2; }
+    footer { color: var(--muted); text-align: center; padding: 26px 0 0; font-size: 13px; }
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+      .metric-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="kicker">TradingAgents · GitHub Pages Preview</div>
+      <h1>虚拟盘<br>交易驾驶舱</h1>
+      <p class="lead">这是 TradingAgents 本地仪表盘的静态托管入口。完整的 AI 报告读取、虚拟盘交易、行情刷新和自动再平衡需要在本机运行 <code>dashboard.py</code>，因为 GitHub Pages 不能运行 Python 后端，也不会托管你的 <code>.env</code>。</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/gangsterkino/tradingagent-fork">查看 GitHub 仓库</a>
+        <a class="btn" href="#run-local">本地启动方式</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>虚拟盘会告诉你什么</h2>
+        <div class="metric-grid">
+          <div class="metric"><span>账户总盈亏</span><strong class="good">+2,345.67</strong></div>
+          <div class="metric"><span>总收益率</span><strong class="good">+2.35%</strong></div>
+          <div class="metric"><span>账户权益</span><strong>102,345.67</strong></div>
+          <div class="metric"><span>主要变化来源</span><strong>持仓浮盈</strong></div>
+        </div>
+        <p style="margin-top:16px">页面会把“到底赚还是亏”放在最前面，并拆成已实现盈亏、持仓浮动盈亏、现金和持仓市值。</p>
+      </article>
+
+      <aside class="card">
+        <h2>为什么不是完整在线版</h2>
+        <p>完整 dashboard 依赖本地文件、行情接口、LLM/API Key 和 Python 进程。GitHub Pages 只能发布 HTML/CSS/JS 静态文件。</p>
+        <div class="note">安全规则：<code>.env</code> 不会上传，API Key 也不应该放进前端页面。</div>
+      </aside>
+    </section>
+
+    <section class="card" id="run-local" style="margin-top:24px">
+      <h2>本地启动完整虚拟盘</h2>
+      <p>克隆仓库并配置自己的 <code>.env</code> 后，在项目根目录运行：</p>
+      <pre>.\.venv\Scripts\python.exe dashboard.py --no-open --port 8788</pre>
+      <p>然后打开：</p>
+      <pre>http://127.0.0.1:8788</pre>
+    </section>
+
+    <footer>Static preview for GitHub Pages. Full AI trading simulation runs locally.</footer>
+  </main>
+</body>
+</html>
